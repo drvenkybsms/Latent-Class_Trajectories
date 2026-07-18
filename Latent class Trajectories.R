@@ -1270,3 +1270,34 @@ ggsave(
   dpi = 600,
   compression = "lzw"
 )
+
+
+
+
+library(haven)
+Final_1 <- read_sav("E:/Dr.Amutha_LCM/Final_tragectory_V4.sav")
+
+Final_1 %>%
+  count(Refno, Visit) %>%
+  filter(n > 1)
+
+Final_1_wide <- Final_1 %>%
+  # Remove unwanted variables
+  select(-duration_day,
+         -duration_week,
+         -duration_group) %>%
+  
+  # Convert from long to wide
+  pivot_wider(
+    id_cols = c(
+      Refno,
+      Date_b,
+      class,
+      ClinicalClassification
+    ),
+    names_from = Visit,
+    values_from = c(HbA1c, Date_f),
+    names_sep = "_"
+  )
+
+ncol(Final_1_wide)
