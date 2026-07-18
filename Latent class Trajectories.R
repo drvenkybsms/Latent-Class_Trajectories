@@ -1275,7 +1275,7 @@ ggsave(
 
 
 library(haven)
-Final_1 <- read_sav("E:/Dr.Amutha_LCM/Final_tragectory_V4.sav")
+Final_1 <- read_sav("Final_tragectory_V4.sav")
 
 Final_1 %>%
   count(Refno, Visit) %>%
@@ -1300,4 +1300,22 @@ Final_1_wide <- Final_1 %>%
     names_sep = "_"
   )
 
-ncol(Final_1_wide)
+nrow(Final_1_wide)
+
+
+Final_merged <- Final_1_wide %>%
+  left_join(A1c0, by = "Refno")
+
+nrow(Final_merged)
+
+library(writexl)
+write_xlsx(Final_merged, "Final_tragectory_V5.xlsx")
+
+library(janitor)
+
+Final_merged <- Final_merged %>%
+  clean_names()
+
+write_sav(Final_merged, "Final_tragectory_V5.sav")
+
+
